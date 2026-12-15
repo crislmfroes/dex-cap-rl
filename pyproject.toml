@@ -1,0 +1,37 @@
+[project]
+name = "dex-cap-rl"
+version = "0.1.0"
+description = "Train VLM policies with single-turn GRPO to solve dexterous manipulation tasks by generating code over perception/control primitives."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.1.6,<3.4.0",
+    "numpy",
+    "pillow",
+    "scipy",
+    "imageio",
+    "transformers",
+    "trl",
+    "datasets",
+    "accelerate",
+    "wandb",
+    "unsloth; sys_platform == 'linux'",
+    "matplotlib>=3.8",
+    "robosuite>=1.5.1",
+    "bitsandbytes; sys_platform == 'linux'",
+    "smolagents>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+dex-cap-rl-train = "dex_cap_rl.scripts.train:main"
+dex-cap-rl-rollout = "dex_cap_rl.scripts.rollout:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"

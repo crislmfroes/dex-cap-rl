@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Project outputs / artifacts
+outputs/
+runs/
+wandb/
+checkpoints/
+*.log
+
+# Generated media
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+
+# Model / training caches
+unsloth_compiled_cache/
+.gradio/
+hf_cache/
+.cache/
+
+# MuJoCo / local runtime
+MUJOCO_LOG.TXT
+mjkey.txt
