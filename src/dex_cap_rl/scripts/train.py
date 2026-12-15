@@ -201,6 +201,9 @@ def main() -> None:
         rollout_func = make_multi_turn_rollout_func(reward_config, dataset=dataset)
         print(f"[dex-cap-rl] Multi-turn GRPO enabled: max_turns={args.max_turns}")
 
+    bf16_supported = bool(torch.cuda.is_available() and getattr(torch.cuda, "is_bf16_supported", lambda: False)())
+    use_fp16 = bool(torch.cuda.is_available() and not bf16_supported)
+    print(f"[dex-cap-rl] precision: bf16={bf16_supported} fp16={use_fp16}")
     training_args = GRPOConfig(
         output_dir=args.output_dir,
         num_generations=args.num_generations,
@@ -216,8 +219,8 @@ def main() -> None:
         max_completion_length=args.max_completion_length,
         remove_unused_columns=False,  # keep task_json/image for reward fn
         report_to="none" if args.report_to == "none" else args.report_to,
-        bf16=torch.cuda.is_available(),
-        fp16=False,
+        bf16=bf16_supported,
+        fp16=use_fp16,
     )
 
     callbacks = []
