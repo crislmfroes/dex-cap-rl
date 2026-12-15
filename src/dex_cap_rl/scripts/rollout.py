@@ -243,7 +243,7 @@ def load_vlm(model_name: str, adapter: str | None = None, max_seq_length: int = 
         max_seq_length=max_seq_length,
     )
 
-    # Force enable_thinking=False on the tokenizer
+    '''# Force enable_thinking=False on the tokenizer
     tokenizer.apply_chat_template = partial(
         tokenizer.apply_chat_template, enable_thinking=False
     )
@@ -252,7 +252,7 @@ def load_vlm(model_name: str, adapter: str | None = None, max_seq_length: int = 
     if hasattr(tokenizer, "tokenizer"):
         tokenizer.tokenizer.apply_chat_template = partial(
             tokenizer.tokenizer.apply_chat_template, enable_thinking=False
-        )
+        )'''
 
     if adapter and model_name and adapter != model_name:
         # Base model loaded; attach finetuned adapter.

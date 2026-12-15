@@ -129,7 +129,7 @@ def main() -> None:
         #offload_layers=24, # GPU first, then system RAM, then the SSD
     )
 
-    # Force enable_thinking=False on the tokenizer
+    '''# Force enable_thinking=False on the tokenizer
     tokenizer.apply_chat_template = partial(
         tokenizer.apply_chat_template, enable_thinking=False
     )
@@ -138,7 +138,7 @@ def main() -> None:
     if hasattr(tokenizer, "tokenizer"):
         tokenizer.tokenizer.apply_chat_template = partial(
             tokenizer.tokenizer.apply_chat_template, enable_thinking=False
-        )
+        )'''
     model = FastVisionModel.get_peft_model(
         model,
         r=args.lora_r,
